@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>M. K. Suriya Prakash — Full-Stack Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FFFFFF;
+            --bg-soft: #EEF2FF;
+            --bg-pink: #FFF0F8;
+            --card-blue: #D3DCFF;
+            --card-coral: #FFD2C4;
+            --card-mint: #C6F7E3;
+            --card-yellow: #FFECA3;
+            --card-purple: #E7D9FF;
+            --card-pink: #FFD3EC;
+            --white: #FFFFFF;
+            --ink: #1B1733;
+            --ink-soft: #5B5580;
+            --ink-mute: #928CB0;
+            --accent-blue: #2F53FF;
+            --accent-coral: #FF4433;
+            --accent-mint: #00C08A;
+            --accent-purple: #8A4DFF;
+            --accent-pink: #FF2E93;
+            --accent-yellow: #FFB800;
+            --line: rgba(33, 28, 61, 0.10);
+            --shadow: 0 20px 44px rgba(33, 28, 61, 0.08);
+            --shadow-lg: 0 30px 70px rgba(33, 28, 61, 0.14);
+            --maxw: 1200px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: var(--accent-blue);
+            color: #fff;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        h1,
+        h2,
+        h3,
+        .serif {
+            font-family: 'Fraunces', serif;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            margin: 0;
+        }
+
+        em {
+            font-style: italic;
+            color: var(--accent-blue);
+        }
+
+        .wrap {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* custom cursor */
+        #cursor-dot,
+        #cursor-ring {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 999;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity .2s;
+        }
+
+        #cursor-dot {
+            width: 7px;
+            height: 7px;
+            background: var(--accent-blue);
+        }
+
+        #cursor-ring {
+            width: 44px;
+            height: 44px;
+            border: 1.4px solid var(--accent-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            color: var(--accent-blue);
+            transition: width .25s, height .25s, background .25s, opacity .2s;
+        }
+
+        #cursor-ring.show-text {
+            width: 78px;
+            height: 78px;
+            background: var(--white);
+        }
+
+        #cursor-ring span {
+            opacity: 0;
+            transition: opacity .2s;
+            text-align: center;
+        }
+
+        #cursor-ring.show-text span {
+            opacity: 1;
+        }
+
+        body.cursor-active #cursor-dot,
+        body.cursor-active #cursor-ring {
+            opacity: 1;
+        }
+
+        @media (pointer:coarse) {
+
+            #cursor-dot,
+            #cursor-ring {
+                display: none;
+            }
+        }
+
+        /* ---------- NAV ---------- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px 32px;
+            backdrop-filter: blur(10px);
+            background: rgba(245, 243, 255, 0.75);
+            border-bottom: 1px solid transparent;
+            transition: border-color .3s, background .3s;
+        }
+
+        nav.scrolled {
+            border-color: var(--line);
+            background: rgba(245, 243, 255, 0.92);
+        }
+
+        .brand {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-coral);
+        }
+
+        .navlinks {
+            display: flex;
+            gap: 34px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .navlinks a {
+            text-decoration: none;
+            color: var(--ink-soft);
+            transition: color .25s;
+        }
+
+        .navlinks a:hover {
+            color: var(--ink);
+        }
+
+        .textlink {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--accent-blue);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            position: relative;
+        }
+
+        .textlink::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 100%;
+            height: 2px;
+            background: currentColor;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .3s;
+        }
+
+        .textlink:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* ---------- HERO ---------- */
+        .hero {
+            padding: 170px 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bg-blobs {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .bg-blobs span {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.55;
+        }
+
+        .bg-blobs .b1 {
+            width: 420px;
+            height: 420px;
+            background: var(--accent-yellow);
+            top: -160px;
+            left: -120px;
+        }
+
+        .bg-blobs .b2 {
+            width: 380px;
+            height: 380px;
+            background: var(--accent-pink);
+            top: -100px;
+            right: -140px;
+            opacity: 0.4;
+        }
+
+        .bg-blobs .b3 {
+            width: 340px;
+            height: 340px;
+            background: var(--accent-mint);
+            bottom: -180px;
+            left: 30%;
+            opacity: 0.4;
+        }
+
+        .bg-blobs .b4 {
+            width: 300px;
+            height: 300px;
+            background: var(--accent-purple);
+            bottom: -120px;
+            right: 10%;
+            opacity: 0.35;
+        }
+
+        .eyebrow {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--ink-soft);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 6.4vw, 84px);
+            line-height: 1.04;
+            max-width: 920px;
+        }
+
+        .hero-sub {
+            display: flex;
+            gap: 60px;
+            margin-top: 38px;
+            flex-wrap: wrap;
+        }
+
+        .hero-sub p {
+            max-width: 420px;
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--ink-soft);
+            margin: 0;
+        }
+
+        .hero-cta {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+        }
+
+        .hero-cta .textlink {
+            font-size: 16px;
+        }
+
+        .hero-cta .textlink.pink {
+            color: var(--accent-pink);
+        }
+
+        /* collage */
+        .collage {
+            position: relative;
+            height: 560px;
+            margin-top: 70px;
+        }
+
+        .tilt-card {
+            position: absolute;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform .35s ease;
+            will-change: transform;
+        }
+
+        .tilt-card:hover {
+            transform: translateY(-6px) scale(1.02) !important;
+            box-shadow: var(--shadow-lg);
+            z-index: 5;
+        }
+
+        .mock-browser {
+            background: var(--white);
+        }
+
+        .mock-topbar {
+            height: 30px;
+            background: #F1EFFB;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0 12px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .mock-topbar span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #D9D5EE;
+        }
+
+        .card-nimbus {
+            width: 290px;
+            top: 0;
+            left: 2%;
+            background: var(--card-blue);
+            transform: rotate(-6deg);
+        }
+
+        .card-nimbus .body {
+            padding: 16px;
+        }
+
+        .card-nimbus .chatline {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+            align-items: flex-start;
+        }
+
+        .card-nimbus .avatar {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            flex-shrink: 0;
+        }
+
+        .card-nimbus .bubble {
+            background: #fff;
+            border-radius: 10px;
+            padding: 8px 10px;
+            font-size: 11px;
+            color: var(--ink-soft);
+            flex: 1;
+        }
+
+        .card-code {
+            width: 270px;
+            top: 8%;
+            left: 29%;
+            background: #1E1B33;
+            color: #E7E3FF;
+            transform: rotate(4deg);
+        }
+
+        .card-code .mock-topbar {
+            background: #171429;
+            border-bottom: 1px solid #302B4E;
+        }
+
+        .card-code pre {
+            margin: 0;
+            padding: 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.6px;
+            line-height: 1.7;
+        }
+
+        .card-code .kw {
+            color: #7DA8FF;
+        }
+
+        .card-code .fn {
+            color: #FFD37D;
+        }
+
+        .card-code .str {
+            color: #8CF5C6;
+        }
+
+        .card-app {
+            width: 170px;
+            top: 2%;
+            left: 57%;
+            background: var(--card-coral);
+            transform: rotate(7deg);
+        }
+
+        .card-app .body {
+            padding: 16px;
+            text-align: center;
+        }
+
+        .card-app .ring {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 5px solid var(--accent-coral);
+            margin: 6px auto 12px;
+        }
+
+        .card-app .label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .card-app .sub {
+            font-size: 10px;
+            color: var(--ink-mute);
+            margin-top: 4px;
+        }
+
+        .card-nlp {
+            width: 250px;
+            top: 34%;
+            left: 2%;
+            background: var(--card-mint);
+            transform: rotate(5deg);
+        }
+
+        .card-nlp .body {
+            padding: 16px;
+        }
+
+        .card-nlp .toks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+
+        .card-nlp .tok {
+            font-size: 10px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: #fff;
+            color: var(--ink-soft);
+        }
+
+        .card-nlp .tok.pos {
+            background: var(--accent-mint);
+            color: #fff;
+        }
+
+        .card-nlp .gauge {
+            height: 6px;
+            border-radius: 999px;
+            background: #fff;
+            overflow: hidden;
+        }
+
+        .card-nlp .gauge i {
+            display: block;
+            height: 100%;
+            width: 78%;
+            background: var(--accent-mint);
+        }
+
+        .card-terminal {
+            width: 230px;
+            top: 40%;
+            left: 33%;
+            background: #1E1B33;
+            transform: rotate(-4deg);
+        }
+
+        .card-terminal .mock-topbar {
+            background: #171429;
+            border-bottom: 1px solid #302B4E;
+        }
+
+        .card-terminal pre {
+            margin: 0;
+            padding: 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            color: #8CF5C6;
+            line-height: 1.8;
+        }
+
+        .card-terminal .muted {
+            color: #8B85B0;
+        }
+
+        .card-net {
+            width: 230px;
+            top: 26%;
+            left: 76%;
+            background: var(--card-yellow);
+            transform: rotate(-6deg);
+        }
+
+        .card-net svg {
+            width: 100%;
+            height: 150px;
+        }
+
+        .card-stat {
+            width: 190px;
+            top: 64%;
+            left: 60%;
+            background: var(--ink);
+            color: #fff;
+            transform: rotate(3deg);
+        }
+
+        .card-stat .body {
+            padding: 20px;
+        }
+
+        .card-stat .num {
+            font-family: 'Fraunces', serif;
+            font-size: 30px;
+        }
+
+        .card-stat .txt {
+            font-size: 11px;
+            color: #B7B0DE;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        @media (max-width:1080px) {
+            .collage {
+                display: none;
+            }
+
+            .hero {
+                padding-bottom: 20px;
+            }
+        }
+
+        /* ---------- SECTION shared ---------- */
+        section {
+            padding: 110px 0;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 40px;
+            margin-bottom: 54px;
+            flex-wrap: wrap;
+        }
+
+        .kicker {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--accent-coral);
+            margin-bottom: 12px;
+        }
+
+        .section-head h2 {
+            font-size: clamp(28px, 3.6vw, 44px);
+            max-width: 620px;
+        }
+
+        .section-head p.note {
+            max-width: 320px;
+            color: var(--ink-mute);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity .8s cubic-bezier(.16, .84, .44, 1), transform .8s cubic-bezier(.16, .84, .44, 1);
+        }
+
+        .reveal.in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ---------- WORK ---------- */
+        .work {
+            background: var(--bg-soft);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .work-card {
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 0;
+            border-radius: 26px;
+            overflow: hidden;
+            background: var(--white);
+            box-shadow: var(--shadow);
+            margin-bottom: 34px;
+            text-decoration: none;
+            color: inherit;
+            transition: transform .35s, box-shadow .35s;
+        }
+
+        .work-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .work-card .panel {
+            padding: 44px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .work-card .wordmark {
+            font-family: 'Fraunces', serif;
+            font-size: 26px;
+            margin-bottom: 14px;
+        }
+
+        .work-card .cat {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 16px;
+        }
+
+        .work-card .desc {
+            font-size: 14.5px;
+            color: var(--ink-soft);
+            line-height: 1.65;
+            margin-bottom: 22px;
+        }
+
+        .work-card .stackrow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .work-card .stackrow span {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: var(--bg);
+            color: var(--ink-soft);
+        }
+
+        .work-visual {
+            position: relative;
+            padding: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .work-visual.blue {
+            background: var(--card-blue);
+        }
+
+        .work-visual.coral {
+            background: var(--card-coral);
+        }
+
+        .work-visual.mint {
+            background: var(--card-mint);
+        }
+
+        .mini-window {
+            width: 100%;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(33, 28, 61, 0.10);
+            overflow: hidden;
+        }
+
+        .mini-window .bar {
+            height: 26px;
+            background: #F1EFFB;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 0 10px;
+        }
+
+        .mini-window .bar span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #D9D5EE;
+        }
+
+        .mini-window .content {
+            padding: 20px;
+        }
+
+        @media (max-width:820px) {
+            .work-card {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ---------- SKILLS ---------- */
+        .skills {}
+
+        .marquee {
+            overflow: hidden;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            padding: 22px 0;
+            margin-bottom: 70px;
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 44px;
+            width: max-content;
+            animation: scroll-left 26s linear infinite;
+        }
+
+        .marquee:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        .marquee-track span {
+            font-family: 'Fraunces', serif;
+            font-size: 26px;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 44px;
+        }
+
+        .marquee-track span em {
+            font-style: normal;
+        }
+
+        .marquee-track em:nth-child(4n+1) {
+            color: var(--accent-blue);
+        }
+
+        .marquee-track em:nth-child(4n+2) {
+            color: var(--accent-pink);
+        }
+
+        .marquee-track em:nth-child(4n+3) {
+            color: var(--accent-mint);
+        }
+
+        .marquee-track em:nth-child(4n+4) {
+            color: var(--accent-purple);
+        }
+
+        .marquee-track .sep {
+            color: var(--accent-yellow);
+        }
+
+        @keyframes scroll-left {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .skill-tile {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+            transition: transform .3s, box-shadow .3s;
+        }
+
+        .skill-tile:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .skill-tile .icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            font-size: 16px;
+        }
+
+        .skill-tile h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 14.5px;
+            margin-bottom: 6px;
+        }
+
+        .skill-tile p {
+            font-size: 12.5px;
+            color: var(--ink-mute);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        @media (max-width:900px) {
+            .skill-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* ---------- ABOUT / behind the screen ---------- */
+        .about {
+            background: var(--bg-pink);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about p.lead {
+            font-family: 'Fraunces', serif;
+            font-size: 24px;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .about p.body-text {
+            font-size: 15px;
+            color: var(--ink-soft);
+            line-height: 1.75;
+        }
+
+        .polaroids {
+            position: relative;
+            height: 380px;
+        }
+
+        .polaroid {
+            position: absolute;
+            width: 150px;
+            background: #fff;
+            border-radius: 14px;
+            padding: 10px 10px 16px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform .3s;
+        }
+
+        .polaroid:hover {
+            transform: translateY(-6px) rotate(0deg) !important;
+            z-index: 3;
+        }
+
+        .polaroid .swatch {
+            height: 110px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+        }
+
+        .polaroid .cap {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--ink-soft);
+        }
+
+        .p1 {
+            top: 0;
+            left: 6%;
+            transform: rotate(-7deg);
+        }
+
+        .p2 {
+            top: 6%;
+            left: 40%;
+            transform: rotate(5deg);
+        }
+
+        .p3 {
+            top: 44%;
+            left: 2%;
+            transform: rotate(4deg);
+        }
+
+        .p4 {
+            top: 50%;
+            left: 36%;
+            transform: rotate(-5deg);
+        }
+
+        .p5 {
+            top: 16%;
+            left: 70%;
+            transform: rotate(3deg);
+        }
+
+        @media (max-width:900px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .polaroids {
+                height: 300px;
+            }
+        }
+
+        /* ---------- CONTACT ---------- */
+        .contact {
+            text-align: left;
+            padding-bottom: 60px;
+        }
+
+        .contact .kicker {}
+
+        .contact h2 {
+            font-size: clamp(34px, 6vw, 64px);
+            max-width: 760px;
+            line-height: 1.08;
+        }
+
+        .contact-cta {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-cta .textlink {
+            font-size: 17px;
+        }
+
+        footer {
+            margin-top: 90px;
+            padding-top: 26px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 13px;
+            color: var(--ink-mute);
+        }
+
+        footer .socials {
+            display: flex;
+            gap: 22px;
+        }
+
+        footer .socials a {
+            text-decoration: none;
+            color: var(--ink-soft);
+            font-weight: 600;
+        }
+
+        footer .socials a:hover {
+            color: var(--accent-blue);
+        }
+
+        .tagline {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            color: var(--ink-mute);
+            font-size: 14px;
+        }
+
+        @media (max-width:900px) {
+            .navlinks {
+                display: none;
+            }
+
+            .wrap {
+                padding: 0 20px;
+            }
+
+            .hero-sub {
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"><span>View</span></div>
+
+    <nav id="nav">
+        <div class="brand"><span class="dot"></span>Suriya Prakash</div>
+        <div class="navlinks">
+            <a href="#work">Work</a>
+            <a href="#skills">Skills</a>
+            <a href="#about">About</a>
+        </div>
+        <a class="textlink" href="mailto:hello@suriyaprakash.dev?subject=Hello&body=I'd like to connect!">Say hi →</a>
+    </nav>
+
+    <section class="hero">
+        <div class="bg-blobs"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span
+                class="b4"></span></div>
+        <div class="wrap">
+            <span class="eyebrow">Hi, I'm Suriya 👋</span>
+            <h1>Full-stack developer you can <em>build</em> with.</h1>
+            <div class="hero-sub">
+                <p>I turn ideas into interfaces, and interfaces into intelligence. B.E. Computer Science graduate
+                    crafting products across React, FastAPI, and Java — with a growing focus on NLP and deep learning.
+                </p>
+                <div class="hero-cta">
+                    <a class="textlink pink"
+                        href="mailto:hello@suriyaprakash.dev?subject=Hello&body=I'd like to connect!">Chat with me →</a>
+                    <a class="textlink" href="#work">See the work ↓</a>
+                </div>
+            </div>
+
+            <div class="collage" id="collage">
+                <div class="tilt-card mock-browser card-nimbus" data-depth="0.03" data-rot="-6">
+                    <div class="mock-topbar"><span></span><span></span><span></span></div>
+                    <div class="body">
+                        <div class="chatline">
+                            <div class="avatar"></div>
+                            <div class="bubble">Hey — can you summarize this support thread?</div>
+                        </div>
+                        <div class="chatline">
+                            <div class="avatar" style="background:#FF6F52"></div>
+                            <div class="bubble">Sure! 3 users hit the same billing bug. Flagged →</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tilt-card card-code" data-depth="0.05" data-rot="4">
+                    <div class="mock-topbar"><span></span><span></span><span></span></div>
+                    <pre><span class="kw">@app.post</span>(<span class="str">"/analyze"</span>)
+<span class="kw">async def</span> <span class="fn">analyze</span>(text: str):
+    result = model.<span class="fn">predict</span>(text)
+    <span class="kw">return</span> {<span class="str">"sentiment"</span>: result}</pre>
+                </div>
+
+                <div class="tilt-card card-app" data-depth="0.07" data-rot="7">
+                    <div class="body">
+                        <div class="ring"></div>
+                        <div class="label">Ledgerly</div>
+                        <div class="sub">Onboarding · 3 of 4</div>
+                    </div>
+                </div>
+
+                <div class="tilt-card card-nlp" data-depth="0.04" data-rot="5">
+                    <div class="body">
+                        <div class="toks">
+                            <span class="tok pos">delighted</span>
+                            <span class="tok">refund</span>
+                            <span class="tok pos">quick</span>
+                            <span class="tok">ticket</span>
+                            <span class="tok pos">helpful</span>
+                        </div>
+                        <div class="gauge"><i></i></div>
+                    </div>
+                </div>
+
+                <div class="tilt-card card-terminal" data-depth="0.06" data-rot="-4">
+                    <div class="mock-topbar"><span></span><span></span><span></span></div>
+                    <pre><span class="muted">$</span> mvn spring-boot:run
+<span class="muted">$</span> Tomcat started on port 8080
+<span class="muted">$</span> ✓ build successful</pre>
+                </div>
+
+                <div class="tilt-card card-net" data-depth="0.08" data-rot="-6">
+                    <svg viewBox="0 0 220 150">
+                        <g stroke="#D8CE8A" stroke-width="1.4" fill="none">
+                            <line x1="30" y1="30" x2="110" y2="45" />
+                            <line x1="30" y1="75" x2="110" y2="45" />
+                            <line x1="30" y1="120" x2="110" y2="45" />
+                            <line x1="30" y1="30" x2="110" y2="95" />
+                            <line x1="30" y1="75" x2="110" y2="95" />
+                            <line x1="30" y1="120" x2="110" y2="95" />
+                            <line x1="110" y1="45" x2="185" y2="60" />
+                            <line x1="110" y1="95" x2="185" y2="60" />
+                            <line x1="110" y1="45" x2="185" y2="100" />
+                            <line x1="110" y1="95" x2="185" y2="100" />
+                        </g>
+                        <g fill="#211C3D">
+                            <circle cx="30" cy="30" r="6" />
+                            <circle cx="30" cy="75" r="6" />
+                            <circle cx="30" cy="120" r="6" />
+                            <circle cx="110" cy="45" r="6" fill="#FF6F52" />
+                            <circle cx="110" cy="95" r="6" fill="#FF6F52" />
+                            <circle cx="185" cy="60" r="6" fill="#4A5CFF" />
+                            <circle cx="185" cy="100" r="6" fill="#4A5CFF" />
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="tilt-card card-stat" data-depth="0.05" data-rot="3">
+                    <div class="body">
+                        <div class="num">5+</div>
+                        <div class="txt">stacks I ship comfortably — from JSX to tensors.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="work" id="work">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <div>
+                    <div class="kicker">Selected work</div>
+                    <h2>A tiny fraction of what I'd build for you.</h2>
+                </div>
+                <p class="note">Concept projects that show how I think — swap in your real case studies any time.</p>
+            </div>
+
+            <a class="work-card reveal" href="#">
+                <div class="panel">
+                    <div class="wordmark">Nimbus</div>
+                    <div class="cat">SaaS · AI Support</div>
+                    <p class="desc">An AI-assisted support inbox that reads incoming tickets, drafts replies, and flags
+                        anything urgent — built on React, FastAPI, and a fine-tuned NLP classifier.</p>
+                    <div class="stackrow"><span>React</span><span>FastAPI</span><span>NLP</span><span>PostgreSQL</span>
+                    </div>
+                </div>
+                <div class="work-visual blue">
+                    <div class="mini-window">
+                        <div class="bar"><span></span><span></span><span></span></div>
+                        <div class="content">
+                            <div class="chatline">
+                                <div class="avatar" style="background:#4A5CFF"></div>
+                                <div class="bubble">Auto-drafted reply ready for review ✓</div>
+                            </div>
+                            <div class="chatline">
+                                <div class="avatar" style="background:#FF6F52"></div>
+                                <div class="bubble">Priority: High — billing dispute detected</div>
+                            </div>
+                            <div class="toks" style="margin-top:10px;"><span class="tok pos">resolved</span><span
+                                    class="tok">3 open</span><span class="tok pos">on track</span></div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <a class="work-card reveal" href="#">
+                <div class="panel">
+                    <div class="wordmark">Ledgerly</div>
+                    <div class="cat">Fintech · Personal Finance</div>
+                    <p class="desc">A calm, card-based dashboard for tracking spending across accounts, with a Java
+                        Spring Boot backend handling reconciliation and a React frontend that makes numbers feel human.
+                    </p>
+                    <div class="stackrow"><span>Java</span><span>Spring Boot</span><span>React</span><span>MySQL</span>
+                    </div>
+                </div>
+                <div class="work-visual coral">
+                    <div class="mini-window">
+                        <div class="bar"><span></span><span></span><span></span></div>
+                        <div class="content">
+                            <div class="card-stat"
+                                style="position:static; width:100%; transform:none; border-radius:12px;">
+                                <div class="body" style="padding:16px;">
+                                    <div class="num" style="font-size:24px;">₹48,210</div>
+                                    <div class="txt" style="color:#C8C2EA;">saved this quarter — 12% ahead of goal</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <a class="work-card reveal" href="#">
+                <div class="panel">
+                    <div class="wordmark">Verbatim</div>
+                    <div class="cat">Dev Tools · Deep Learning</div>
+                    <p class="desc">Real-time meeting transcription and summarization. A deep learning model handles
+                        speech-to-text cleanup while a lighter NLP layer pulls out action items automatically.</p>
+                    <div class="stackrow"><span>Python</span><span>PyTorch</span><span>NLP</span><span>WebSockets</span>
+                    </div>
+                </div>
+                <div class="work-visual mint">
+                    <div class="mini-window">
+                        <div class="bar"><span></span><span></span><span></span></div>
+                        <div class="content">
+                            <div class="toks">
+                                <span class="tok">"let's ship by"</span><span class="tok pos">Friday</span>
+                            </div>
+                            <div class="toks" style="margin-top:8px;"><span class="tok pos">action item</span><span
+                                    class="tok">assign: Suriya</span></div>
+                            <div class="gauge" style="margin-top:14px;"><i style="width:92%; background:#149E7C;"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section class="skills" id="skills">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <div>
+                    <div class="kicker">I've got your back with…</div>
+                    <h2>One developer, a stack that spans design to deep learning.</h2>
+                </div>
+                <p class="note">Hover any card — nothing here is static.</p>
+            </div>
+        </div>
+
+        <div class="marquee">
+            <div class="marquee-track">
+                <span><em>React</em><span class="sep">·</span><em>FastAPI</em><span
+                        class="sep">·</span><em>Java</em><span class="sep">·</span><em>Spring Boot</em><span
+                        class="sep">·</span><em>NLP</em><span class="sep">·</span><em>Deep Learning</em><span
+                        class="sep">·</span><em>PyTorch</em><span class="sep">·</span><em>SQL</em><span
+                        class="sep">·</span><em>Git</em></span>
+                <span><em>React</em><span class="sep">·</span><em>FastAPI</em><span
+                        class="sep">·</span><em>Java</em><span class="sep">·</span><em>Spring Boot</em><span
+                        class="sep">·</span><em>NLP</em><span class="sep">·</span><em>Deep Learning</em><span
+                        class="sep">·</span><em>PyTorch</em><span class="sep">·</span><em>SQL</em><span
+                        class="sep">·</span><em>Git</em></span>
+            </div>
+        </div>
+
+        <div class="wrap">
+            <div class="skill-grid reveal">
+                <div class="skill-tile">
+                    <div class="icon" style="background:var(--card-blue);">⚛️</div>
+                    <h3>React</h3>
+                    <p>Component-driven UIs, hooks, state management, API-wired frontends.</p>
+                </div>
+                <div class="skill-tile">
+                    <div class="icon" style="background:var(--card-mint);">⚡</div>
+                    <h3>FastAPI</h3>
+                    <p>Async Python services, Pydantic models, clean REST contracts.</p>
+                </div>
+                <div class="skill-tile">
+                    <div class="icon" style="background:var(--card-coral);">☕</div>
+                    <h3>Java Full-Stack</h3>
+                    <p>Spring Boot services, JDBC, OOP design end to end.</p>
+                </div>
+                <div class="skill-tile">
+                    <div class="icon" style="background:var(--card-yellow);">🗣️</div>
+                    <h3>NLP</h3>
+                    <p>Text classification, embeddings, sentiment, NER pipelines.</p>
+                </div>
+                <div class="skill-tile">
+                    <div class="icon" style="background:var(--card-blue);">🧠</div>
+                    <h3>Deep Learning</h3>
+                    <p>Neural network design, training, and tuning with PyTorch.</p>
+                </div>
+                <div class="skill-tile">
+                    <div class="icon" style="background:var(--card-mint);">🗄️</div>
+                    <h3>Databases</h3>
+                    <p>SQL & NoSQL schema design, queries, and optimization.</p>
+                </div>
+                <div class="skill-tile">
+                    <div class="icon" style="background:var(--card-coral);">🔧</div>
+                    <h3>Tooling</h3>
+                    <p>Git, Docker, Postman — the connective tissue that ships code.</p>
+                </div>
+                <div class="skill-tile">
+                    <div class="icon" style="background:var(--card-yellow);">🎨</div>
+                    <h3>UI Craft</h3>
+                    <p>Design systems, motion, and the small details users feel.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="wrap">
+            <div class="section-head reveal">
+                <div>
+                    <div class="kicker">Behind the screen</div>
+                    <h2>A quick peek into my world.</h2>
+                </div>
+            </div>
+            <div class="about-grid reveal">
+                <div>
+                    <p class="lead">I studied Computer Science because I wanted to know how things worked underneath —
+                        turns out I never stopped asking.</p>
+                    <p class="body-text">Based in Chennai, India. When I'm not building something, I'm probably reading
+                        up on a new model architecture, tinkering with a side project, or arguing with a bug that turns
+                        out to be a missing semicolon. I like tools that are fast, interfaces that are honest, and code
+                        reviews that are kind.</p>
+                </div>
+                <div class="polaroids">
+                    <div class="polaroid p1">
+                        <div class="swatch" style="background:var(--card-blue);">📍</div>
+                        <div class="cap">Chennai, India</div>
+                    </div>
+                    <div class="polaroid p2">
+                        <div class="swatch" style="background:var(--card-coral);">☕</div>
+                        <div class="cap">Coffee + code</div>
+                    </div>
+                    <div class="polaroid p3">
+                        <div class="swatch" style="background:var(--card-mint);">🌙</div>
+                        <div class="cap">Night-owl debugging</div>
+                    </div>
+                    <div class="polaroid p4">
+                        <div class="swatch" style="background:var(--card-yellow);">📚</div>
+                        <div class="cap">Always mid-course</div>
+                    </div>
+                    <div class="polaroid p5">
+                        <div class="swatch" style="background:var(--card-blue);">🏏</div>
+                        <div class="cap">Weekend cricket</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="wrap">
+            <div class="reveal">
+                <div class="kicker">Think we'd build well together?</div>
+                <h2>Let's make your next idea <em>real.</em></h2>
+                <div class="contact-cta">
+                    <a class="textlink pink"
+                        href="mailto:hello@suriyaprakash.dev?subject=Hello&body=I'd like to connect!">Get in touch →</a>
+                    <a class="textlink" href="#work">Browse the work</a>
+                </div>
+            </div>
+            <footer>
+                <span class="tagline">Good code is always hidden in plain sight.</span>
+                <div class="socials">
+                    <a href="#">GitHub</a>
+                    <a href="#">LinkedIn</a>
+                    <a href="#">Twitter</a>
+                </div>
+            </footer>
+        </div>
+    </section>
+
+    <script>
+        // nav shadow on scroll
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 20); });
+
+        // scroll reveal
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+        const isTouch = window.matchMedia('(pointer:coarse)').matches;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (!isTouch) {
+            // custom cursor
+            const dot = document.getElementById('cursor-dot');
+            const ring = document.getElementById('cursor-ring');
+            let mx = 0, my = 0, rx = 0, ry = 0;
+            document.addEventListener('mousemove', (e) => {
+                mx = e.clientX; my = e.clientY;
+                document.body.classList.add('cursor-active');
+                dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+            });
+            function ringLoop() {
+                rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
+                ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+                requestAnimationFrame(ringLoop);
+            }
+            ringLoop();
+            document.querySelectorAll('.work-card').forEach(el => {
+                el.addEventListener('mouseenter', () => ring.classList.add('show-text'));
+                el.addEventListener('mouseleave', () => ring.classList.remove('show-text'));
+            });
+            document.querySelectorAll('a, button, .skill-tile, .tilt-card').forEach(el => {
+                el.addEventListener('mouseenter', () => ring.style.borderColor = 'var(--accent-blue)');
+            });
+
+            // collage parallax
+            if (!reduceMotion) {
+                const collage = document.getElementById('collage');
+                const cards = document.querySelectorAll('.tilt-card');
+                if (collage) {
+                    collage.addEventListener('mousemove', (e) => {
+                        const r = collage.getBoundingClientRect();
+                        const px = (e.clientX - r.left) / r.width - 0.5;
+                        const py = (e.clientY - r.top) / r.height - 0.5;
+                        cards.forEach(c => {
+                            const depth = parseFloat(c.dataset.depth || 0.04);
+                            const rot = c.dataset.rot || 0;
+                            c.style.transform = `translate(${px * depth * 260}px, ${py * depth * 260}px) rotate(${rot}deg)`;
+                        });
+                    });
+                }
+            }
+        }
+    </script>
+
+</body>
+
+</html>
